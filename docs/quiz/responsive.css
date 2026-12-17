@@ -37,9 +37,9 @@
   h1 { font-size: clamp(1.6rem,4.2vw,2rem); margin-bottom: 14px; }
   .meta { font-size: .875rem; }
   .rail, .end-submit { display: none; }
-  .dock { display: flex; position: fixed; left: 0; right: 0; bottom: 0; align-items: center; justify-content: space-between; gap: 18px; background: white; padding: 12px max(calc((100% - 730px) / 2),20px) calc(12px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 20px #1e3c7612; border-top: 1px solid var(--stroke); z-index: 5; }
+  .dock { display: flex; position: fixed; left: 0; right: 0; bottom: 0; align-items: center; justify-content: space-between; gap: 18px; background: white; padding: 12px max(calc((100% - 730px) / 2),20px) calc(12px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 20px #47191312; border-top: 1px solid var(--stroke); z-index: 5; }
   .dock .quiet { color: var(--ink); font-size: .97rem; font-weight: 600; gap: 7px; }
-  .dock .quiet svg, #mini { color: var(--blue); }
+  .dock .quiet svg, #mini { color: var(--brand); }
   .dock .primary { min-height: 44px; min-width: 42%; }
   #drawer { width: min(100%, 480px); max-width: 100vw; margin: auto auto 0; border-radius: 22px 22px 0 0; padding: 0; }
   .sheet { max-height: 86dvh; border: none; padding: 18px 22px calc(24px + env(safe-area-inset-bottom)); }
@@ -51,11 +51,6 @@
 @media (max-width: 660px) {
   :root { --card-pad: 18px; }
   .wrap { width: calc(100% - 28px); }
-  .brand-desc { font-size: .95rem; margin-left: -1px; }
-  .wordmark { gap: 7px; }
-  .wordmark b { font-size: 1.45rem; }
-  .logo { width: 33px; height: 33px; border-radius: 9px; }
-  .logo svg { width: 24px; height: 24px; }
   nav { gap: 16px; }
   nav .quiet { font-size: .875rem; gap: 5px; }
   nav .quiet + .quiet::before { display: none; }
@@ -63,7 +58,7 @@
   .banner { border-radius: 17px; margin-top: 15px; min-height: 165px; }
   .banner-content { padding: 18px 0 19px 20px; }
   .bench { width: 92%; bottom: 0; }
-  .banner::before { background: linear-gradient(90deg,#d6f0ffcc, #c1e9ffaf 38%, transparent 68%); }
+  .banner::before { background: linear-gradient(90deg,#ffede3cc, #ffe8d8af 38%, transparent 68%); }
   h1 { font-size: clamp(1.33rem,4.5vw,1.75rem); margin-block: 12px; }
   .edition { padding: 3px 9px; font-size: .83rem; }
   .edition svg { width: 14px; height: 14px; }
@@ -99,13 +94,12 @@
   .explain { font-size: .9rem; }
 }
 @media (max-width: 520px) {
-  .brand-desc { display: none; }
   .banner { min-height: 170px; align-items: flex-start; }
   .banner-content { padding: 16px 0 16px 18px; }
   .bench { width: 103%; right: 0; bottom: -3%; mask-image: linear-gradient(to top,#000 76%,transparent 100%); }
-  .banner::before { background: linear-gradient(90deg,#c5eaff 0%,#bce6ffdd 30%,transparent 58%); }
+  .banner::before { background: linear-gradient(90deg,#ffebdf 0%,#ffe8d8dd 30%,transparent 58%); }
   h1 { font-size: clamp(1.28rem,5.4vw,1.55rem); margin: 9px 0 12px; letter-spacing: 0; }
-  .meta { display: grid; gap: 5px; color: #1e4471; font-size: .85rem; }
+  .meta { display: grid; gap: 5px; font-size: .85rem; }
   .meta span + span::before { display: none; }
   .edition { font-size: .8rem; }
   .choices.short:not(.judge) { grid-template-columns: 1fr; }

@@ -1,5 +1,6 @@
 'use strict';
 const points = { 单选题: 3, 判断题: 2, 多选题: 4, 填空题: 6 };
+const multiPartialPoints = 2;
 const labels = { pass: '答对', partial: '部分得分', miss: '答错' };
 
 function normalizeText(value) {
@@ -10,9 +11,8 @@ function answered(value) {
   return Array.isArray(value) ? value.length > 0 : normalizeText(value).length > 0;
 }
 
-// Round partial credit per question, then sum integer hundredths to match the review.
 function scoreItem(q, value) {
-  const max = points[q.type] * 100;
+  const max = points[q.type];
   if (!answered(value)) return 0;
   if (q.type === '填空题') {
     return q.key.some(text => normalizeText(text) === normalizeText(value)) ? max : 0;
@@ -22,7 +22,7 @@ function scoreItem(q, value) {
   for (const option of selections) {
     if (!q.key.includes(option)) return 0;
   }
-  return Math.round(max * selections.size / q.key.length);
+  return selections.size === q.key.length ? max : multiPartialPoints;
 }
 
 function grade(questions, answers) {
@@ -30,12 +30,12 @@ function grade(questions, answers) {
   let sum = 0;
   const items = questions.map((q, i) => {
     const earned = scoreItem(q, answers[i]);
-    const status = earned === 0 ? 'miss' : earned === points[q.type] * 100 ? 'pass' : 'partial';
+    const status = earned === 0 ? 'miss' : earned === points[q.type] ? 'pass' : 'partial';
     counts[status]++;
     sum += earned;
-    return { earned: earned / 100, status };
+    return { earned, status };
   });
-  return { score: sum / 100, items, counts };
+  return { score: sum, items, counts };
 }
 
 function letters(question) {

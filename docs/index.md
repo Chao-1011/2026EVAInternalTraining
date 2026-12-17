@@ -13,6 +13,7 @@ icon: lucide/graduation-cap
 
 ## 从这里开始
 
+- [维修理论与实践（甲）I 第三次小测](quiz/){ target="_blank" rel="noopener" }（33 题，满分 100 分，交卷即出分）
 - [内训课程与学习路线](training/index.md)：查看课程顺序、维修记录方法与内训回顾。
 - [拆装前检查](hardware/index.md)：查看电脑状态、分析问题。
 - [系统与磁盘维修](maintenance/index.md)：查找 PE 启动、C 盘清理、分区扩容和系统重装资料。

@@ -2,6 +2,8 @@
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const storageKey = 'eva-404055113-' + version;
+// 按固定题目 ID 顺序存储，调整显示顺序时答案和标记仍对应原题。
+const storageOrder = [...questions].sort((a, b) => a.id - b.id);
 const total = questions.length;
 const num = index => String(index + 1).padStart(2, '0');
 const icon = name => `<svg aria-hidden="true"><use href="icons.svg#icon-${name}"/></svg>`;
@@ -19,16 +21,27 @@ let results;
 function fresh() {
   return {name: '', answers: questions.map(q => q.type === '多选题' ? [] : ''), flags: [], done: false};
 }
+function reorderAttempt(attempt, from, to) {
+  return {
+    ...attempt,
+    answers: to.map(q => attempt.answers[from.indexOf(q)]),
+    flags: attempt.flags.map(i => to.indexOf(from[i]))
+  };
+}
 function restore() {
   try {
     const saved = JSON.parse(sessionStorage.getItem(storageKey));
-    if (saved?.answers.length === total && Array.isArray(saved.flags)) return saved;
+    if (saved?.answers.length === total && Array.isArray(saved.flags)) {
+      return reorderAttempt(saved, storageOrder, questions);
+    }
   } catch { /* Storage is optional when opening an offline file. */ }
   return fresh();
 }
 function save() {
-  try { sessionStorage.setItem(storageKey, JSON.stringify(state)); }
-  catch { /* Keep this attempt in memory. */ }
+  try {
+    const saved = reorderAttempt(state, questions, storageOrder);
+    sessionStorage.setItem(storageKey, JSON.stringify(saved));
+  } catch { /* Keep this attempt in memory. */ }
 }
 function typeClass(q) {
   if (q.type === '多选题') return 'multi';
